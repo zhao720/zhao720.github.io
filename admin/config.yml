@@ -2,13 +2,9 @@
 # 文档：https://decapcms.org/docs/configuration-options/
 
 backend:
-  name: github
+  name: git-gateway
   repo: zhao720/zhao720.github.io
   branch: main
-  # 如果使用 Netlify 托管，改为：
-  # name: git-gateway
-  # repo: HuaLi720/e-.about
-  # branch: main
 
 # 媒体文件存储位置
 media_folder: "img"
