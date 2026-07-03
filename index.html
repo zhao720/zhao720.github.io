@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHAO · 个人主页</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== 移动端顶部条 ========== -->
+    <div class="mobile-bar" id="mobileBar">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <span class="mobile-title" id="mobileTitle">首页</span>
+        <button class="theme-toggle-mobile" id="themeToggleMobile" aria-label="切换主题">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- ========== 移动端遮罩层 ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container">
+
+        <!-- ==================== 左侧侧栏 ==================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- 头像卡片 -->
+            <div class="profile-card">
+                <div class="avatar">
+                    <img src="img/avatar.jpg" alt="头像" onerror="this.src='https://via.placeholder.com/80'">
+                </div>
+                <div class="profile-info">
+                    <h2>ZHAO</h2>
+                    <p>胶片摄影 · 捕捉每个温暖的时刻</p>
+                </div>
+            </div>
+
+            <!-- 导航菜单 -->
+            <nav class="nav-menu">
+                <button class="nav-item active" data-page="home">
+                    <i class="fa-solid fa-house"></i> <span>首页</span>
+                </button>
+                <button class="nav-item" data-page="about">
+                    <i class="fa-solid fa-user"></i> <span>关于我</span>
+                </button>
+                <button class="nav-item" data-page="works">
+                    <i class="fa-solid fa-camera-retro"></i> <span>作品</span>
+                </button>
+                <button class="nav-item" data-page="diary">
+                    <i class="fa-solid fa-book"></i> <span>日记</span>
+                </button>
+                <button class="nav-item" data-page="contact">
+                    <i class="fa-solid fa-envelope"></i> <span>联系</span>
+                </button>
+            </nav>
+
+            <!-- 侧栏底部区域 -->
+            <div class="sidebar-footer">
+
+                <!-- 音乐播放器 -->
+                <div class="music-player" id="musicPlayer">
+                    <div class="music-header" id="musicToggle">
+                        <i class="fa-solid fa-music"></i>
+                        <span>音乐</span>
+                        <i class="fa-solid fa-chevron-up" id="musicChevron"></i>
+                    </div>
+                    <div class="music-body" id="musicBody">
+                        <div class="music-info">
+                            <span class="music-title" id="musicTitle">未在播放</span>
+                            <span class="music-artist" id="musicArtist">—</span>
+                        </div>
+                        <div class="music-progress" id="musicProgressBar">
+                            <div class="music-progress-fill" id="musicProgressFill"></div>
+                        </div>
+                        <div class="music-time">
+                            <span id="musicCurrent">00:00</span>
+                            <span id="musicDuration">00:00</span>
+                        </div>
+                        <div class="music-controls">
+                            <button id="musicPrev" title="上一首"><i class="fa-solid fa-backward-step"></i></button>
+                            <button id="musicPlay" title="播放"><i class="fa-solid fa-play"></i></button>
+                            <button id="musicNext" title="下一首"><i class="fa-solid fa-forward-step"></i></button>
+                            <button id="musicVolume" title="音量"><i class="fa-solid fa-volume-high"></i></button>
+                        </div>
+                        <div class="music-volume-slider" id="musicVolumeSlider" style="display:none;">
+                            <input type="range" id="musicVolumeInput" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主题切换 -->
+                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+                    <i class="fa-solid fa-sun"></i> <span>切换主题</span>
+                </button>
+
+            </div>
+        </aside>
+
+        <!-- ==================== 右侧主内容区 ==================== -->
+        <main class="main-content" id="mainContent">
+
+            <!-- ===== 首页 ===== -->
+            <div id="home" class="page-content active">
+                <div class="welcome-section">
+                    <h1>👋 欢迎来访</h1>
+                    <p class="welcome-subtitle">胶片摄影 · 生活记录 · 灵感随记</p>
+                </div>
+                <div class="feed-grid" id="homeFeed"></div>
+                <div class="sentinel" id="homeSentinel"></div>
+                <p class="end-message" id="homeEnd" style="display:none;">已经到底啦~</p>
+            </div>
+
+            <!-- ===== 关于我 ===== -->
+            <div id="about" class="page-content">
+                <div class="about-article" id="aboutContent">
+                    <h1>关于我</h1>
+                    <p>正在加载...</p>
+                </div>
+            </div>
+
+            <!-- ===== 作品 ===== -->
+            <div id="works" class="page-content">
+                <h1>作品集</h1>
+                <p class="section-desc">我的摄影合集，点击卡片浏览完整内容</p>
+                <div class="filters" id="worksFilters"></div>
+                <div class="masonry" id="worksGrid"></div>
+                <div class="sentinel" id="worksSentinel"></div>
+                <p class="end-message" id="worksEnd" style="display:none;">已经到底啦~</p>
+            </div>
+
+            <!-- ===== 日记 ===== -->
+            <div id="diary" class="page-content">
+                <h1>日记</h1>
+                <p class="section-desc">随笔、思考和日常记录</p>
+                <div class="diary-list" id="diaryList"></div>
+                <div class="sentinel" id="diarySentinel"></div>
+                <p class="end-message" id="diaryEnd" style="display:none;">已经到底啦~</p>
+            </div>
+
+            <!-- ===== 联系 ===== -->
+            <div id="contact" class="page-content">
+                <h1>联系方式</h1>
+                <div class="contact-grid" id="contactGrid">
+                    <a href="mailto:z1317830885@163.com" class="contact-card">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span class="contact-label">邮箱</span>
+                        <span class="contact-value">z1317830885@163.com</span>
+                    </a>
+                    <a href="https://github.com/HuaLi720" class="contact-card" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">@HuaLi720</span>
+                    </a>
+                    <a href="#" class="contact-card">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span class="contact-label">Instagram</span>
+                        <span class="contact-value">待补充</span>
+                    </a>
+                    <a href="#" class="contact-card">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span class="contact-label">小红书</span>
+                        <span class="contact-value">待补充</span>
+                    </a>
+                </div>
+                <p class="contact-footer">胶片摄影 · 捕捉每个温暖的时刻</p>
+            </div>
+
+            <!-- ===== 合集/日记详情视图（动态渲染到这里） ===== -->
+            <div id="detail" class="page-content"></div>
+
+        </main>
+
+    </div>
+
+    <!-- ==================== Lightbox 浮层 ==================== -->
+    <div class="lightbox" id="lightbox">
+        <img id="lightboxImg" src="" alt="">
+        <div class="lightbox-controls">
+            <button id="lightboxPrev"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="lightboxNext"><i class="fa-solid fa-chevron-right"></i></button>
+            <button id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- ==================== Audio 元素（音乐播放器用） ==================== -->
+    <audio id="audio" preload="none"></audio>
+
+    <!-- ==================== Markdown 渲染库 ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Decap CMS 配置文件
+# 文档：https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: github
+  repo: HuaLi720/e-.about
+  branch: main
+  # 如果使用 Netlify 托管，改为：
+  # name: git-gateway
+  # repo: HuaLi720/e-.about
+  # branch: main
+
+# 媒体文件存储位置
+media_folder: "img"
+public_folder: "/img"
+
+# 内容集合
+collections:
+  - name: "posts"
+    label: "内容"
+    label_singular: "内容"
+    description: "发布作品合集或日记"
+    folder: "content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: ""
+    editor:
+      preview: false
+    fields:
+      - label: "类型"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "📷 摄影合集", value: "photo" }
+          - { label: "✍️ 日记", value: "diary" }
+        default: "photo"
+      - label: "标题"
+        name: "title"
+        widget: "string"
+      - label: "日期"
+        name: "date"
+        widget: "date"
+        format: "YYYY-MM-DD"
+      - label: "封面图"
+        name: "cover"
+        widget: "image"
+        required: false
+        hint: "作品合集的封面图；日记可以留空"
+      - label: "照片"
+        name: "photos"
+        widget: "image"
+        required: false
+        multiple: true
+        hint: "摄影合集的照片列表（可多选）"
+      - label: "标签"
+        name: "tags"
+        widget: "list"
+        default: []
+        hint: "如：风景、人像、胶片、街拍、随想..."
+      - label: "正文"
+        name: "body"
+        widget: "markdown"
+        hint: "文案或日记内容，支持 Markdown 格式"
