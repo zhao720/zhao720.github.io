@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: HuaLi720/e-.about
+  repo: zhao720/zhao720.github.io
   branch: main
   # 如果使用 Netlify 托管，改为：
   # name: git-gateway
